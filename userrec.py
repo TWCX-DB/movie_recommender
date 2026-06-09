@@ -4,7 +4,13 @@ from operator import itemgetter
 
 import os
 import django
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'movie.settings')
+from pathlib import Path
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "movie.settings")
 django.setup()
 
 from myapp.models import Rec
@@ -42,7 +48,7 @@ class UserBasedCF():
     def load_file(self, filename):
         with open(filename, 'r', encoding='utf-8') as f:
             for i, line in enumerate(f):
-                if i == 0:  # 跳过表头
+                if i == 0:
                     continue
                 yield line.strip('\r\n')
         print('load %s success!' % filename)
@@ -107,14 +113,15 @@ class UserBasedCF():
         print("推荐数据写入完成")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import pymysql
+
     db = pymysql.connect(
-        host='localhost',
-        user='root',
-        password='123456',
-        database='django_movie',
-        charset='utf8'
+        host=os.getenv("DB_HOST", "localhost"),
+        user=os.getenv("DB_USER", "root"),
+        password=os.getenv("DB_PASSWORD", ""),
+        database=os.getenv("DB_NAME", "django_movie"),
+        charset="utf8"
     )
     cursor = db.cursor()
     cursor.execute("SELECT user_id, movie_id, comment_score FROM myapp_comment")
