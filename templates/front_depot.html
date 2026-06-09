@@ -1,0 +1,116 @@
+{% extends "front_layout.html"%}
+{% load static %}
+{% block title%}-影片库{%endblock %}
+{% block main-container %}
+<style>
+    .filter-bar {
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+    }
+    .filter-bar a {
+        text-decoration:none;
+        padding: 5px 10px;
+        border-radius:5px;
+        font-size:14px;
+        color:black;
+        margin-right:10px;
+        margin-bottom:10px;
+        transition:background-color 0.3s ease;
+        display: inline-block;
+    }
+    .filter-bar a.active {
+        background-color: #007bff;
+        color: white;
+    }
+    .filter-bar a:hover {
+        background-color:lightgray;
+    }
+</style>
+
+<section class="inner-banner py-5">
+    <div class="w3l-breadcrumb py-lg-5">
+        <div class="container pt-5 pb-sm-4 pb-2">
+            <h4 class="inner-text-title font-weight-bold pt-5">影片库</h4>
+            <ul class="breadcrumbs-custom-path">
+                <li><a href="/front_index/">首页</a></li>
+                <li class="active"><i class="fas fa-angle-right mx-2"></i>影片库</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="w3l-courses py-5" id="courses">
+    <div class="container pb-lg-5 pb-md-4 pb-2">
+        <!-- 类型筛选栏 -->
+        <div class="filter-bar">
+            <strong>类型：</strong>
+            <a href="/depot-0-{{ kwargs.depot_region_id }}-{{ kwargs.depot_time_id }}/" {% if kwargs.depot_type_id == '0' %}class="active"{% endif %}>全部</a>
+            {% for item in type_list %}
+                <a href="/depot-{{ item.ID }}-{{ kwargs.depot_region_id }}-{{ kwargs.depot_time_id }}/"
+                   {% if item.ID|stringformat:"i" == kwargs.depot_type_id %}class="active"{% endif %}>
+                    {{ item.type }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <!-- 地区筛选栏 -->
+        <div class="filter-bar">
+            <strong>地区：</strong>
+            <a href="/depot-{{ kwargs.depot_type_id }}-0-{{ kwargs.depot_time_id }}/" {% if kwargs.depot_region_id == '0' %}class="active"{% endif %}>全部</a>
+            {% for item in region_list %}
+                <a href="/depot-{{ kwargs.depot_type_id }}-{{ item.ID }}-{{ kwargs.depot_time_id }}/"
+                   {% if item.ID|stringformat:"i" == kwargs.depot_region_id %}class="active"{% endif %}>
+                    {{ item.type }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <!-- 年份筛选栏 -->
+        <div class="filter-bar">
+            <strong>年份：</strong>
+            <a href="/depot-{{ kwargs.depot_type_id }}-{{ kwargs.depot_region_id }}-0/" {% if kwargs.depot_time_id == '0' %}class="active"{% endif %}>全部</a>
+            {% for item in time_list %}
+                <a href="/depot-{{ kwargs.depot_type_id }}-{{ kwargs.depot_region_id }}-{{ item.ID }}/"
+                   {% if item.ID|stringformat:"i" == kwargs.depot_time_id %}class="active"{% endif %}>
+                    {{ item.time }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <!-- 当前筛选条件显示 -->
+        <div class="text-center mb-4">
+            <h5>当前筛选：类型：{{ type_name }} | 地区：{{ region_name }} | 年份：{{ time_name }}</h5>
+        </div>
+
+        <!-- 电影列表，每行5个 -->
+        <div class="row row-cols-1 row-cols-md-5 g-4">
+            {% for obj in queryset %}
+                <div class="col">
+                    <div class="card h-100">
+                        <a href="/movie/{{ obj.id }}/details">
+                            <img class="card-img-top"
+                                 src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}"
+                                 alt="{{ obj.name }} 海报"
+                                 style="height: 200px; object-fit: cover;"
+                                 onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg';">
+                        </a>
+                        <div class="card-body">
+                            <p class="card-title">{{ obj.name }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- 分页控件 -->
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <ul class="pagination justify-content-center">
+                    {{ page_string|safe }}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

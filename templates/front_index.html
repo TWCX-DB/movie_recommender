@@ -1,0 +1,58 @@
+{% extends "front_layout.html" %}
+{% load static %}
+{% block title %} 首页 {% endblock %}
+{% block main-container %}
+    <!-- banner section -->
+    <section class="w3l-main-slider" id="home">
+        <div class="banner-content">
+            <div id="demo-1"
+                 data-zs-src='["{% static 'assets/images/banner1.jpg' %}", "{% static 'assets/images/banner2.jpg' %}", "{% static 'assets/images/banner3.jpg' %}"]'>
+            </div>
+        </div>
+    </section>
+
+    <section class="w3l-courses py-5" id="courses">
+        <div class="container pb-lg-5 pb-md-4 pb-2">
+            <h5 class="sub-title text-center">热映中</h5>
+            <div class="row row-cols-1 row-cols-md-4 g-4">
+                {% for obj in queryset_hot %}
+                    <div class="col">
+                        <div class="card h-100">
+                            <a href="{% url 'movie_detail' uid=obj.id %}">
+                                <img class="card-img-top" src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" onerror="this.onerror=null; this.src='{% static 'assets/images/default_poster.jpg' %}'">
+                            </a>
+                            <div class="card-body text-center">
+                                <h5 class="card-title fs-6">{{ obj.name }}</h5>
+                                <div class="rating">
+                                    <i class="fa fa-star-half-o star" aria-hidden="true"></i>
+                                    <span>{{ obj.movie_score }}/10</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="w3l-courses py-5" id="courses">
+        <div class="container pb-lg-5 pb-md-4 pb-2">
+            <h5 class="sub-title text-center">高分推荐</h5>
+            <div class="row row-cols-1 row-cols-md-4 g-4">
+                {% for obj in queryset_high %}
+                    <div class="col">
+                        <div class="card h-100">
+                            <a href="{% url 'movie_detail' uid=obj.id %}">
+                                <img class="card-img-top" src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" onerror="this.onerror=null; this.src='{% static 'assets/images/default_poster.jpg' %}'">
+                            </a>
+                            <div class="card-body text-center">
+                                <h5 class="card-title fs-6">{{ obj.name }}</h5>
+                                <span class="text-primary">{{ obj.movie_score }}/10</span>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

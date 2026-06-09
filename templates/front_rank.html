@@ -1,0 +1,400 @@
+{% extends "front_layout.html" %}
+{% load static %}
+{% block title %}-排行榜{% endblock %}
+{% block main-container %}
+    <section class="inner-banner py-5">
+        <div class="w3l-breadcrumb py-lg-5">
+            <div class="container pt-5 pb-sm-4 pb-2">
+                <h4 class="inner-text-title font-weight-bold pt-5">排行榜</h4>
+                <ul class="breadcrumbs-custom-path">
+                    <li><a href="/front_index/">首页</a></li>
+                    <li class="active"><i class="fas fa-angle-right mx-2"></i>排行榜</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="w3l-courses py-2" id="courses">
+        <div class="container pb-lg-5 pb-md-4 pb-2">
+            <div class="h-100 p-4">
+                <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                    <li class="nav-item col-lg-1" role="presentation">
+                        <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home"
+                                aria-selected="true">总榜单
+                        </button>
+                    </li>
+                    <li class="nav-item col-lg-1" role="presentation">
+                        <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-action" type="button" role="tab"
+                                aria-controls="pills-action" aria-selected="false">动作榜
+                        </button>
+                    </li>
+                    <li class="nav-item col-lg-1" role="presentation">
+                        <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-comedy" type="button" role="tab"
+                                aria-controls="pills-comedy" aria-selected="false">喜剧榜
+                        </button>
+                    </li>
+                    <li class="nav-item col-lg-1" role="presentation">
+                        <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-love" type="button" role="tab"
+                                aria-controls="pills-love" aria-selected="false">爱情榜
+                        </button>
+                    </li>
+                    <li class="nav-item col-lg-1" role="presentation">
+                        <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-scienceFiction" type="button" role="tab"
+                                aria-controls="pills-scienceFiction" aria-selected="false">科幻榜
+                        </button>
+                    </li>
+                    <li class="nav-item col-lg-1" role="presentation">
+                        <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-terror" type="button" role="tab"
+                                aria-controls="pills-terror" aria-selected="false">恐怖榜
+                        </button>
+                    </li>
+                    <li class="nav-item col-lg-1" role="presentation">
+                        <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-plot" type="button" role="tab"
+                                aria-controls="pills-plot" aria-selected="false">剧情榜
+                        </button>
+                    </li>
+                    <li class="nav-item col-lg-1" role="presentation">
+                        <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-war" type="button" role="tab"
+                                aria-controls="pills-war" aria-selected="false">战争榜
+                        </button>
+                    </li>
+                    <li class="nav-item col-lg-1" role="presentation">
+                        <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-crime" type="button" role="tab"
+                                aria-controls="pills-crime" aria-selected="false">犯罪榜
+                        </button>
+                    </li>
+                    <li class="nav-item col-lg-1" role="presentation">
+                        <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-thriller" type="button" role="tab"
+                                aria-controls="pills-thriller" aria-selected="false">惊悚榜
+                        </button>
+                    </li>
+                    <li class="nav-item col-lg-1" role="presentation">
+                        <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-cartoon" type="button" role="tab"
+                                aria-controls="pills-cartoon" aria-selected="false">动画榜
+                        </button>
+                    </li>
+                    <li class="nav-item col-lg-1" role="presentation">
+                        <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-history" type="button" role="tab"
+                                aria-controls="pills-history" aria-selected="false">历史榜
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="pills-tabContent">
+                    <!-- 总榜单 -->
+                    <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+                         aria-labelledby="pills-home-tab">
+                        <div class="row">
+                            {% for obj in queryset_high %}
+                                <div class="card mb-3" style="max-width: 540px;">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <a href="/movie/{{ obj.id }}/details">
+                                                <img src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" class="w-100" onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg'">
+                                            </a>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ obj.name }}</h5>
+                                                <p class="card-text">导演：{{ obj.director }}</p>
+                                                <p class="card-text">主演：{{ obj.actors }}</p>
+                                                <p class="card-text">类型：{{ obj.type }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- 动作榜 -->
+                    <div class="tab-pane fade" id="pills-action" role="tabpanel" aria-labelledby="pills-profile-tab">
+                        <div class="row">
+                            {% for obj in queryset_action %}
+                                <div class="card mb-3" style="max-width: 540px;">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <a href="/movie/{{ obj.id }}/details">
+                                                <img src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" class="w-100" onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg'">
+                                            </a>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ obj.name }}</h5>
+                                                <p class="card-text">导演：{{ obj.director }}</p>
+                                                <p class="card-text">主演：{{ obj.actors }}</p>
+                                                <p class="card-text">类型：{{ obj.type }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- 喜剧榜 -->
+                    <div class="tab-pane fade" id="pills-comedy" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="row">
+                            {% for obj in queryset_comedy %}
+                                <div class="card mb-3" style="max-width: 540px;">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <a href="/movie/{{ obj.id }}/details">
+                                                <img src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" class="w-100" onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg'">
+                                            </a>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ obj.name }}</h5>
+                                                <p class="card-text">导演：{{ obj.director }}</p>
+                                                <p class="card-text">主演：{{ obj.actors }}</p>
+                                                <p class="card-text">类型：{{ obj.type }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- 爱情榜 -->
+                    <div class="tab-pane fade" id="pills-love" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="row">
+                            {% for obj in queryset_love %}
+                                <div class="card mb-3" style="max-width: 540px;">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <a href="/movie/{{ obj.id }}/details">
+                                                <img src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" class="w-100" onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg'">
+                                            </a>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ obj.name }}</h5>
+                                                <p class="card-text">导演：{{ obj.director }}</p>
+                                                <p class="card-text">主演：{{ obj.actors }}</p>
+                                                <p class="card-text">类型：{{ obj.type }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- 科幻榜 -->
+                    <div class="tab-pane fade" id="pills-scienceFiction" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="row">
+                            {% for obj in queryset_scienceFiction %}
+                                <div class="card mb-3" style="max-width: 540px;">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <a href="/movie/{{ obj.id }}/details">
+                                                <img src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" class="w-100" onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg'">
+                                            </a>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ obj.name }}</h5>
+                                                <p class="card-text">导演：{{ obj.director }}</p>
+                                                <p class="card-text">主演：{{ obj.actors }}</p>
+                                                <p class="card-text">类型：{{ obj.type }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- 恐怖榜 -->
+                    <div class="tab-pane fade" id="pills-terror" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="row">
+                            {% for obj in queryset_terror %}
+                                <div class="card mb-3" style="max-width: 540px;">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <a href="/movie/{{ obj.id }}/details">
+                                                <img src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" class="w-100" onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg'">
+                                            </a>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ obj.name }}</h5>
+                                                <p class="card-text">导演：{{ obj.director }}</p>
+                                                <p class="card-text">主演：{{ obj.actors }}</p>
+                                                <p class="card-text">类型：{{ obj.type }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- 剧情榜 -->
+                    <div class="tab-pane fade" id="pills-plot" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="row">
+                            {% for obj in queryset_plot %}
+                                <div class="card mb-3" style="max-width: 540px;">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <a href="/movie/{{ obj.id }}/details">
+                                                <img src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" class="w-100" onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg'">
+                                            </a>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ obj.name }}</h5>
+                                                <p class="card-text">导演：{{ obj.director }}</p>
+                                                <p class="card-text">主演：{{ obj.actors }}</p>
+                                                <p class="card-text">类型：{{ obj.type }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- 战争榜 -->
+                    <div class="tab-pane fade" id="pills-war" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="row">
+                            {% for obj in queryset_war %}
+                                <div class="card mb-3" style="max-width: 540px;">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <a href="/movie/{{ obj.id }}/details">
+                                                <img src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" class="w-100" onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg'">
+                                            </a>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ obj.name }}</h5>
+                                                <p class="card-text">导演：{{ obj.director }}</p>
+                                                <p class="card-text">主演：{{ obj.actors }}</p>
+                                                <p class="card-text">类型：{{ obj.type }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- 犯罪榜 -->
+                    <div class="tab-pane fade" id="pills-crime" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="row">
+                            {% for obj in queryset_crime %}
+                                <div class="card mb-3" style="max-width: 540px;">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <a href="/movie/{{ obj.id }}/details">
+                                                <img src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" class="w-100" onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg'">
+                                            </a>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ obj.name }}</h5>
+                                                <p class="card-text">导演：{{ obj.director }}</p>
+                                                <p class="card-text">主演：{{ obj.actors }}</p>
+                                                <p class="card-text">类型：{{ obj.type }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- 惊悚榜 -->
+                    <div class="tab-pane fade" id="pills-thriller" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="row">
+                            {% for obj in queryset_thriller %}
+                                <div class="card mb-3" style="max-width: 540px;">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <a href="/movie/{{ obj.id }}/details">
+                                                <img src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" class="w-100" onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg'">
+                                            </a>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ obj.name }}</h5>
+                                                <p class="card-text">导演：{{ obj.director }}</p>
+                                                <p class="card-text">主演：{{ obj.actors }}</p>
+                                                <p class="card-text">类型：{{ obj.type }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- 动画榜 -->
+                    <div class="tab-pane fade" id="pills-cartoon" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="row">
+                            {% for obj in queryset_cartoon %}
+                                <div class="card mb-3" style="max-width: 540px;">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <a href="/movie/{{ obj.id }}/details">
+                                                <img src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" class="w-100" onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg'">
+                                            </a>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ obj.name }}</h5>
+                                                <p class="card-text">导演：{{ obj.director }}</p>
+                                                <p class="card-text">主演：{{ obj.actors }}</p>
+                                                <p class="card-text">类型：{{ obj.type }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- 历史榜 -->
+                    <div class="tab-pane fade" id="pills-history" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="row">
+                            {% for obj in queryset_history %}
+                                <div class="card mb-3" style="max-width: 540px;">
+                                    <div class="row g-0">
+                                        <div class="col-md-4">
+                                            <a href="/movie/{{ obj.id }}/details">
+                                                <img src="{% url 'proxy_image' %}?url={{ obj.poster|urlencode }}" alt="{{ obj.name }} 海报" class="w-100" onerror="this.onerror=null; this.src='/static/assets/images/default_poster.jpg'">
+                                            </a>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ obj.name }}</h5>
+                                                <p class="card-text">导演：{{ obj.director }}</p>
+                                                <p class="card-text">主演：{{ obj.actors }}</p>
+                                                <p class="card-text">类型：{{ obj.type }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
